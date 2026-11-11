@@ -2,7 +2,7 @@
 // one at a time, and never again once seen (saved with progress). Tips about
 // cards, achievements and the shop point at the menu button and make it
 // pulse, and the row they're about pulses inside the menu (go:), so players
-// find Mirror's shop and the album themselves. Talking to someone whose card you haven't earned also tells you,
+// find Pim's shop and the album themselves. Talking to someone whose card you haven't earned also tells you,
 // once per visit, what they want.
 import { wantOf } from "./album.js";
 import { ITEMS, maxOf, priceOf } from "./shop.js";
@@ -37,13 +37,13 @@ export function createTips({ progress, hud, story, scraps, upgrades, isNight, wo
       id: "pickup",
       when: () => !scraps.pockets.length && story.stage === 0 && story.belly === 0 && story.hungry,
       done: () => scraps.pockets.length > 0 || story.belly > 0,
-      text: () => "Toad eats crumbs, curly hairs and flies. Walk over them to stuff your pockets. Rare toenails and mouse droppings take more room but he loves them.",
+      text: () => "Gub eats crumbs, curly hairs and flies. Walk over them to stuff your pockets. Rare toenails and mouse droppings take more room but he loves them.",
     },
     {
       id: "feed",
       when: () => scraps.pockets.length >= 4 && story.stage === 0 && story.belly === 0 && story.hungry,
       done: () => story.belly > 0 || story.stage > 0,
-      text: () => (touch() ? "Tap Toad to feed him what's in your pockets." : "Walk up to Toad and press E to feed him what's in your pockets."),
+      text: () => (touch() ? "Tap Gub to feed him what's in your pockets." : "Walk up to Gub and press E to feed him what's in your pockets."),
     },
     {
       id: "pocketsFull",
@@ -52,10 +52,10 @@ export function createTips({ progress, hud, story, scraps, upgrades, isNight, wo
       menu: true,
       go: () => (canAffordPockets() ? "shop" : null),
       text: () => (canAffordPockets()
-        ? "Pockets full! You've got enough pus for bigger ones at Mirror's shop, in the menu."
+        ? "Pockets full! You've got enough pus for bigger ones at Pim's shop, in the menu."
         : story.hungry
-          ? "Pockets full! Feed Toad to empty them. Bigger pockets cost pus at Mirror's shop, in the menu."
-          : "Pockets full, and Toad's asleep. Give scraps to people who want them, or get bigger pockets at Mirror's shop."),
+          ? "Pockets full! Feed Gub to empty them. Bigger pockets cost pus at Pim's shop, in the menu."
+          : "Pockets full, and Gub's asleep. Give scraps to people who want them, or get bigger pockets at Pim's shop."),
     },
     {
       id: "pop",
@@ -87,7 +87,7 @@ export function createTips({ progress, hud, story, scraps, upgrades, isNight, wo
       done: () => viewed.has("shop"),
       menu: true,
       go: () => "shop",
-      text: () => `You've got ${progress.pus} pus! Open the menu and visit Mirror's shop: bigger pockets, a pus magnet, faster feet, things to wear.`,
+      text: () => `You've got ${progress.pus} pus! Open the menu and visit Pim's shop: bigger pockets, a pus magnet, faster feet, things to wear.`,
     },
     {
       id: "wants",
@@ -105,7 +105,7 @@ export function createTips({ progress, hud, story, scraps, upgrades, isNight, wo
       id: "sleep",
       when: () => !story.hungry && story.stage > 0,
       done: () => story.hungry,
-      text: () => "Toad's sleeping it off. Go explore the new ground while he digests.",
+      text: () => "Gub's sleeping it off. Go explore the new ground while he digests.",
     },
     {
       id: "night",
@@ -118,7 +118,7 @@ export function createTips({ progress, hud, story, scraps, upgrades, isNight, wo
       when: () => elapsed > 150 && !viewed.size,
       done: () => viewed.size > 0,
       menu: true,
-      text: () => "Your cards, achievements and Mirror's shop live in this menu.",
+      text: () => "Your cards, achievements and Pim's shop live in this menu.",
     },
   ];
 

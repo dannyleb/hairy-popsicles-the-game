@@ -19,14 +19,14 @@ export const ACHIEVEMENTS = [
   { id: "crumbs100", name: "Crumb Bum", text: "Pocket 100 crumbs.", stat: "crumbs", goal: 100 },
   { id: "nightSweats", name: "Night Sweats", text: "Collect 20 drops after dark.", stat: "nightDrops", goal: 20 },
   { id: "zones", name: "Skin in the Game", text: "Open every part of the page.", stat: "zones", goal: 2 },
-  { id: "fedUp", name: "Fed Up", text: "Fill Toad all the way up.", stat: "fullFeeds", goal: 1 },
-  { id: "mirrorNight", name: "Face Your Reflection", text: "Talk to Mirror at night.", stat: "mirrorNight", goal: 1 },
-  { id: "nightOwl", name: "Night Owl", text: "Meet Red Eye. He only comes out at night.", stat: "metRedeye", goal: 1 },
+  { id: "fedUp", name: "Fed Up", text: "Fill Gub all the way up.", stat: "fullFeeds", goal: 1 },
+  { id: "mirrorNight", name: "Face Your Reflection", text: "Talk to Pim at night.", stat: "mirrorNight", goal: 1 },
+  { id: "nightOwl", name: "Night Owl", text: "Meet Nerm. He only comes out at night.", stat: "metRedeye", goal: 1 },
   { id: "album11", name: "Halfway Into Your Own Skin", text: `Collect ${HALF_ALBUM} cards.`, stat: "pages", goal: HALF_ALBUM },
   { id: "albumAll", name: "Comfortable in Your Own Skin", text: "Collect every card.", stat: "pages", goal: PAGES.length },
   { id: "curiosAll", name: "Collector of Leftovers", text: "Find every curio.", stat: "curios", goal: CURIOS.length },
   { id: "pus1000", name: "Pus Baron", text: "Collect 1,000 pus points in total.", stat: "pusTotal", goal: 1000 },
-  { id: "shop", name: "Treat Yourself", text: "Buy something from Mirror.", stat: "bought", goal: 1 },
+  { id: "shop", name: "Treat Yourself", text: "Buy something from Pim.", stat: "bought", goal: 1 },
   { id: "regular", name: "Regular", text: "Play on 5 different days.", stat: "days", goal: 5 },
 ];
 
@@ -62,7 +62,7 @@ export function createProgress() {
       const old = parseInt(localStorage.getItem(OLD_PUS_KEY), 10);
       if (old > 0) { s.pus = old; s.stats.pusTotal = old; }
     }
-    // The toenail curio became a kidney stone (toenails are Toad food now).
+    // The toenail curio became a kidney stone (toenails are Gub food now).
     if (s.curios.toenail) { s.curios.stone = (s.curios.stone || 0) + s.curios.toenail; delete s.curios.toenail; }
   } catch {}
 

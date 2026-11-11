@@ -1,4 +1,4 @@
-// Toad is hungry. Fill his belly (crumbs, hairs, flies from your
+// Gub is hungry. Fill his belly (crumbs, hairs, flies from your
 // pockets, or a big meal carried over) and he's full: he burps, the next hair
 // wall evaporates, and he waddles home to sleep it off. While he digests he
 // won't eat (your pockets stay full). Then his appetite comes back bigger.
@@ -6,9 +6,9 @@
 // seconds now and then, worth pus each time. See STAGES in config.js.
 //
 // Big meals, worth a lot:
-//   - Slap Pimples until what's growing in him pops out.
-//   - Roast is too dry to eat; water him until he's juicy.
-//   - Slap Big Eye's loose eye out.
+//   - Slap Brayden until what's growing in him pops out.
+//   - Glorp is too dry to eat; water him until he's juicy.
+//   - Slap Greg's loose eye out.
 //
 // All dialogue here is placeholder.
 import { FOOD, STAGES } from "./config.js";
@@ -23,12 +23,12 @@ const ROAST_WATER = 4;
 const BIG = ["blob", "roast", "eyeball"];
 const NAP_AFTER_STAGE = 25;     // seconds asleep after each stage
 const NAP_BETWEEN_SECONDS = 50; // seconds asleep between helpings of seconds
-const END_CARD_DELAY = 1.6;     // seconds from the last burp to "Toad is full." 
+const END_CARD_DELAY = 1.6;     // seconds from the last burp to "Gub is full." 
 const SECONDS_PUS = 25;     // pus for filling him up again after the story
 
 const pick = (a) => a[Math.floor(Math.random() * a.length)];
 
-// Toad's craving of the day: one scrap counts double, the same all day.
+// Gub's craving of the day: one scrap counts double, the same all day.
 export function cravingFor(dateStr) {
   let h = 0;
   for (const ch of dateStr) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
@@ -41,7 +41,7 @@ export function createStory({ world, hud, img, eyeballImg, onOpen, onEvent = () 
   const { byId } = world;
   const toad = byId.toad;
 
-  // Roast is food, not a bystander: move him from the cast to the items.
+  // Glorp is food, not a bystander: move him from the cast to the items.
   const roastP = byId.roast;
   world.people.splice(world.people.indexOf(roastP), 1);
   const roast = { ...roastP, kind: "roast", juicy: false, carried: false };
@@ -52,11 +52,11 @@ export function createStory({ world, hud, img, eyeballImg, onOpen, onEvent = () 
   let zoneNote = "";
   function showObjective() {
     if (s.digest > 0) {
-      hud.setObjective("Toad is full", zoneNote || "He's sleeping it off. He'll want seconds.");
+      hud.setObjective("Gub is full", zoneNote || "He's sleeping it off. He'll want seconds.");
       hud.setBelly(s.digest / s.digestFor, "zzz");
       return;
     }
-    hud.setObjective("Feed Toad", `${s.done ? "Seconds? " : ""}Today he craves ${CRAVE_NAME[craving]} (x2).`);
+    hud.setObjective("Feed Gub", `${s.done ? "Seconds? " : ""}Today he craves ${CRAVE_NAME[craving]} (x2).`);
     hud.setBelly(s.belly / goal(), `${s.belly}/${goal()}`);
   }
 
@@ -99,7 +99,7 @@ export function createStory({ world, hud, img, eyeballImg, onOpen, onEvent = () 
       } else {
         progress.addPus(SECONDS_PUS);
         hud.setPus(progress.pus, true);
-        hud.banner("SECONDS", "Toad is full again", `+${SECONDS_PUS} pus`);
+        hud.banner("SECONDS", "Gub is full again", `+${SECONDS_PUS} pus`);
       }
       sleep(NAP_BETWEEN_SECONDS);
       return;
@@ -114,7 +114,7 @@ export function createStory({ world, hud, img, eyeballImg, onOpen, onEvent = () 
     if (onOpen) onOpen(gate, stage);
   }
 
-  // Add food to Toad's belly. Returns what he says.
+  // Add food to Gub's belly. Returns what he says.
   function eat(kind) {
     if (s.digest > 0) return null;
     const worth = (FOOD[kind] || 1) * (kind === craving ? 2 : 1);
@@ -181,7 +181,7 @@ export function createStory({ world, hud, img, eyeballImg, onOpen, onEvent = () 
         target.juicy = true;
         onEvent("juicy");
         hud.burst("JUICY!", target);
-        hud.toast("Roast is juicy. Toad would love him.");
+        hud.toast("Glorp is juicy. Gub would love him.");
         return "I'm ready.";
       }
       if (target === toad) return "*gargle*";
@@ -190,11 +190,11 @@ export function createStory({ world, hud, img, eyeballImg, onOpen, onEvent = () 
 
     // Returns a refusal line, or null if it can be picked up.
     refuseGrab(item) {
-      if (item.kind === "roast" && !item.juicy) return "Too dry. Toad would choke.";
+      if (item.kind === "roast" && !item.juicy) return "Too dry. Gub would choke.";
       return null;
     },
 
-    // A big meal arrived in Toad's mouth.
+    // A big meal arrived in Gub's mouth.
     fed(item) {
       sfx.gulp();
       return eat(item.kind) ?? "*GULP*";
@@ -202,7 +202,7 @@ export function createStory({ world, hud, img, eyeballImg, onOpen, onEvent = () 
 
     update(dt, player) {
       if (s.endIn > 0 && (s.endIn -= dt) <= 0) hud.showEnd();
-      // Toad swells as he eats; after a full meal he deflates back down.
+      // Gub swells as he eats; after a full meal he deflates back down.
       const fat = toad.fat || 0;
       toad.scale += (1 + Math.min(fat, 1.25) * 0.2 - toad.scale) * Math.min(1, dt * 3);
       if (toad.deflate) {

@@ -11,7 +11,7 @@ Images are in this folder: `cover.jpg` (630x500 at 2x) and `shot-*.jpg`.
 |---|---|
 | Title | Hairy Popsicles |
 | Project URL | `hairy-popsicles` (whatever you pick becomes the second half of ITCH_TARGET) |
-| Short description / tagline | A gross, hand-drawn pimple-popping game. Feed Toad, pop everything, collect the weirdos. (Search reads this line, so the key words are in it.) |
+| Short description / tagline | A gross, hand-drawn pimple-popping game. Feed Gub, pop everything, collect the weirdos. (Search reads this line, so the key words are in it.) |
 | Classification | Games |
 | Kind of project | HTML (you have a ZIP or HTML file that will be played in the browser) |
 | Release status | In development (switch to Released when you're happy) |
@@ -68,13 +68,13 @@ Images are in this folder: `cover.jpg` (630x500 at 2x) and `shot-*.jpg`.
 
 ## 2. Description (paste into the Description box)
 
-> **Toad is hungry. He's always hungry.**
+> **Gub is hungry. He's always hungry.**
 >
 > Hairy Popsicles is a small, gross, hand-drawn garden made entirely of skin.
 > Everyone who lives here is a head on a stick, a self-portrait with a
 > problem, and they all want something from you.
 >
-> **Feed Toad.** Stuff your pockets with crumbs, curly hairs, flies, toenail
+> **Feed Gub.** Stuff your pockets with crumbs, curly hairs, flies, toenail
 > clippings and the occasional pile of mouse droppings, then throw it all in
 > his mouth. Fill him up and the hair walls wither away, opening new ground.
 >

@@ -25,7 +25,7 @@
    edges, so pale skin inside an ink outline survives; removes paper
    trapped between lines; splits separate drawings. Per-scan options at
    the top of the file handle drawn ground lines (`GROUND_LINES`), pencil
-   glows (`HALOS`) and figures drawn inside a scene (`ISOLATE`, e.g. Toad).
+   glows (`HALOS`) and figures drawn inside a scene (`ISOLATE`, e.g. Gub).
 2. **Trace** (`tools/trace.mjs`): rebuilds the drawing instead of cleaning
    up the scan. Pen lines are found (faint ones included), given a minimum
    weight and vector-traced. Color areas are found, then each is replaced

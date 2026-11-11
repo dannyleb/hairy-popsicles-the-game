@@ -1,7 +1,7 @@
 // The Self-Portrait Album. Every character has a page that starts as a
 // silhouette. Do the small, gross thing they want and the page fills in
 // with the original pencil drawing (and the artist's note, from
-// album-notes.js). The last page, Antenna (you), fills in when every other
+// album-notes.js). The last page, Zib (you), fills in when every other
 // page has.
 //
 // Want types:
@@ -21,13 +21,13 @@ import { sfx } from "./sfx.js";
 const REWARD = 15; // pus points per page
 
 export const PAGES = [
-  { id: "toad", want: { type: "event", event: "fedUp", text: "Fill Toad all the way up." } },
+  { id: "toad", want: { type: "event", event: "fedUp", text: "Fill Gub all the way up." } },
   { id: "pimples", want: { type: "event", event: "blob", text: "Get out whatever's been growing in him." } },
   { id: "melter", want: { type: "water", n: 3, text: "Cool him down: water him 3 times." } },
   { id: "weeper", want: { type: "talk", n: 3, text: "Keep him company: talk to him 3 times." } },
   { id: "stubble", want: { type: "give", kind: "pube", n: 3, text: "Bring him 3 hairs. He's not picky." } },
   { id: "screamer", want: { type: "slap", n: 2, text: "Snap him out of it: slap him twice." } },
-  { id: "shiv", want: { type: "give", kind: "crumb", n: 2, text: "Bring him 2 crumbs. Him, not Toad." } },
+  { id: "shiv", want: { type: "give", kind: "crumb", n: 2, text: "Bring him 2 crumbs. Him, not Gub." } },
   { id: "roast", want: { type: "event", event: "juicy", text: "Water him until he's juicy." } },
   { id: "conehead", want: { type: "pops", n: 5, text: "Pop 5 pimples near him. It helps him smile." } },
   { id: "mirror", want: { type: "nightWater", text: "Water him after dark, so he can finally see himself." } },
@@ -48,7 +48,7 @@ export const PAGES = [
 const roster = Object.fromEntries(ROSTER.map((c) => [c.id, c]));
 for (const p of PAGES) {
   const c = roster[p.id];
-  p.name = c ? c.name : "Antenna (you)";
+  p.name = c ? c.name : "Zib (you)";
   p.sprite = c ? c.sprite : "antenna";
   p.scan = p.sprite.replace(/-\d+$/, "");
 }

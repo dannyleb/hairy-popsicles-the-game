@@ -1,10 +1,10 @@
 // The three verbs, Good Time Garden style:
 //   Slap  (Space)  whack whoever is nearest, swat a fly, or pop a pimple
-//   Grab  (E)      feed Toad / pick up / drop / talk / swat / pop
+//   Grab  (E)      feed Gub / pick up / drop / talk / swat / pop
 //   Water (Q)      splash from your can (refill by walking into drips)
 //   Tap/click a pimple to walk over and pop it
 // Crumbs, hairs and dead flies go in your pockets just by walking over them
-// (scraps.js); E next to Toad feeds him everything in your pockets.
+// (scraps.js); E next to Gub feeds him everything in your pockets.
 import { DEPTH, PLAYER, REACH } from "./config.js";
 import { collectDrips, floorDist, makeEntity, popPimple, squash } from "./world.js";
 import { dripTexture } from "./ink.js";
@@ -22,7 +22,7 @@ export function createInteractions({ world, player, hud, story, pus, scraps, war
   hud.setCan(can, canSize());
 
   // Anyone who wants a scrap you're carrying gets one when you press E next
-  // to them. (Mirror's shop lives in the menu, not on Mirror.)
+  // to them. (Pim's shop lives in the menu, not on Pim.)
   const giftFor = (p) => album.wants(p, scraps.pockets);
 
   function talkTo(p) {
@@ -53,7 +53,7 @@ export function createInteractions({ world, player, hud, story, pus, scraps, war
   }
 
   const nearToad = () => floorDist(player, story.toad) - story.toad.radius < REACH + 1;
-  // Toad is big and always close by; whoever else is in reach gets talked to first.
+  // Gub is big and always close by; whoever else is in reach gets talked to first.
   const notToad = (p) => p !== story.toad;
   const isToad = (p) => p === story.toad;
   const nearestPerson = () => nearest(world.people, 0.5, notToad) || nearest(world.people, 0.5, isToad);
@@ -70,7 +70,7 @@ export function createInteractions({ world, player, hud, story, pus, scraps, war
     flying.push(f);
     return f;
   }
-  // Where food lands: Toad's mouth (it's on the side he's facing).
+  // Where food lands: Gub's mouth (it's on the side he's facing).
   const mouth = () => {
     const toad = story.toad;
     return { x: toad.x + (toad.flip ? -0.4 : 0.4), g: toad.g + 0.01, lift: toad.top * 0.45 };
@@ -94,7 +94,7 @@ export function createInteractions({ world, player, hud, story, pus, scraps, war
   }
 
   const nearestZit = () => nearest(world.pimples, 0, isPimple);
-  // Toad follows you when you carry food; a pimple right at your feet still
+  // Gub follows you when you carry food; a pimple right at your feet still
   // gets popped before he gets fed.
   const zitFirst = (zit) => !!zit && floorDist(player, zit) - zit.radius < floorDist(player, story.toad) - story.toad.radius;
   const canFeed = () => nearToad() && scraps.pockets.length > 0 && story.hungry;
@@ -170,7 +170,7 @@ export function createInteractions({ world, player, hud, story, pus, scraps, war
     }
   }
 
-  // Empty your pockets into Toad: each scrap arcs into his mouth. If one of
+  // Empty your pockets into Gub: each scrap arcs into his mouth. If one of
   // them fills him up, the rest go back in your pockets for next time.
   function feedPockets() {
     const toad = story.toad;
@@ -300,7 +300,7 @@ export function createInteractions({ world, player, hud, story, pus, scraps, war
     if (w.act === "swat") { if (!e.dead && !e.gone) swat(e); return; }
     if (w.act === "grab") { grab(); return; }
     if (w.act === "talk") {
-      // Tapping Toad means feed him (if he's hungry), whatever else is nearby.
+      // Tapping Gub means feed him (if he's hungry), whatever else is nearby.
       if (e === story.toad && !carrying && canFeed()) { feedPockets(); return; }
       if (e === story.toad && carrying) { grab(); return; }
       talkTo(e);
@@ -404,9 +404,9 @@ export function createInteractions({ world, player, hud, story, pus, scraps, war
 
   // What E (or the touch action chip) would do right now. Same order as grab().
   function promptFor() {
-    if (carrying) return nearToad() && story.edible(carrying) ? "FEED TOAD" : "DROP";
+    if (carrying) return nearToad() && story.edible(carrying) ? "FEED GUB" : "DROP";
     const zit = nearestZit();
-    if (canFeed()) return zitFirst(zit) ? "POP" : `FEED TOAD (${scraps.used()})`;
+    if (canFeed()) return zitFirst(zit) ? "POP" : `FEED GUB (${scraps.used()})`;
     if (nearest(world.items)) return "GRAB";
     if (warts.near(REACH)) return "SLAP WART";
     const person = nearestPerson();

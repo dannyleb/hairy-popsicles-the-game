@@ -58,7 +58,7 @@ export function createHud(stage) {
       canEl.innerHTML = Array.from({ length: max }, (_, i) => `<i class="${i < n ? "full" : ""}"></i>`).join("");
     },
 
-    // Toad's belly: k in 0..1, label like "7/15". Called every frame while
+    // Gub's belly: k in 0..1, label like "7/15". Called every frame while
     // he digests, so it only touches the DOM when something changed.
     setBelly(k, label) {
       const width = `${Math.round(Math.max(0, Math.min(1, k)) * 100)}%`;

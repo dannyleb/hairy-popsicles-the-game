@@ -37,7 +37,7 @@ export function createWarts({ world, player, hud, progress, pus, stage }) {
       const at = { x, g };
       if (floorDist(player, at) < 5) continue;
       if (world.people.some((p) => floorDist(p, at) < p.radius + 3.5)) continue;
-      // Not where Toad wanders, so E means "slap the wart", not "feed him".
+      // Not where Gub wanders, so E means "slap the wart", not "feed him".
       const toad = world.byId.toad, home = toad.home || [toad.x, toad.g];
       if (Math.hypot(x - home[0], (g - home[1]) * DEPTH) < 9) continue;
       if (world.pimples.some((p) => Math.hypot(p.x - x, (p.g - g) * DEPTH) < 1.6)) continue;

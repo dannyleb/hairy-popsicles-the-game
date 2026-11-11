@@ -1,5 +1,5 @@
 // Full-screen menus: the Self-Portrait Album (pages, achievements, curios,
-// share card) and Mirror's shop. The game pauses while one is open.
+// share card) and Pim's shop. The game pauses while one is open.
 import { PAGES, wantOf } from "../album.js";
 import { NOTES } from "../album-notes.js";
 import { ACHIEVEMENTS } from "../progress.js";
@@ -262,7 +262,7 @@ export function createMenus({ progress, hud, img, setPaused, onShopChange, onVie
       <button class="chunk" data-go="resume">&#9654; Resume</button>
       <button class="chunk${guided("album")}" data-go="album">Self-Portrait Album${dot("pages") || dot("curios")} <small>${progress.pageCount()}/${PAGES.length} cards</small></button>
       <button class="chunk${guided("achievements")}" data-go="achievements">Achievements${dot("achievements")} <small>${progress.achievementCount()}/${ACHIEVEMENTS.length}</small></button>
-      <button class="chunk${guided("shop")}" data-go="shop">Mirror's Shop${dot("shop")} <small>${progress.pus} pus</small></button>
+      <button class="chunk${guided("shop")}" data-go="shop">Pim's Shop${dot("shop")} <small>${progress.pus} pus</small></button>
       <button class="chunk" data-go="share">Share your Self-Portrait</button>
       <button class="linkBtn" id="startOver">new player? start over</button>
     </div>`;
@@ -282,7 +282,7 @@ export function createMenus({ progress, hud, img, setPaused, onShopChange, onVie
     seen("shop");
     if (guideTo === "shop") guideTo = null;
     onView("shop");
-    title.textContent = "Mirror's Shop";
+    title.textContent = "Pim's Shop";
     tabs.innerHTML = `<span class="purse"><span class="pusDrop"></span>${progress.pus} pus</span>`;
     body.innerHTML = `<div class="shopList">${ITEMS.map((it) => {
       const lvl = progress.owns(it.id), max = maxOf(it);

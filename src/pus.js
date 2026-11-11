@@ -1,5 +1,5 @@
 // Pus economy. Popping a pimple sprays globs of pus; walk over them to
-// slurp them up for pus points (saved by progress.js, spent at Mirror's
+// slurp them up for pus points (saved by progress.js, spent at Pim's
 // shop). Pops in quick succession build a combo that multiplies every glob.
 // About 1 pimple in 40 is a golden whitehead that gushes; now and then a
 // glob has a curio in it. Pops leave stains; popped pimples swell back.

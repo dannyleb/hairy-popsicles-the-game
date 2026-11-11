@@ -1,8 +1,8 @@
-// Toad food lying around the page: crumbs and curly pubic hairs to walk
+// Gub food lying around the page: crumbs and curly pubic hairs to walk
 // over, rarer toenail clippings and the odd pile of mouse droppings, and
 // house flies that buzz about (swat them, then pick them up). Everything goes
-// in your pockets until you feed it to Toad. Bigger finds take more pocket
-// slots (SLOTS in config.js) but Toad values them more. Eaten scraps turn up
+// in your pockets until you feed it to Gub. Bigger finds take more pocket
+// slots (SLOTS in config.js) but Gub values them more. Eaten scraps turn up
 // again somewhere in the same zone after a while (the rare ones take longer).
 import { AREA, DEPTH, SLOTS } from "./config.js";
 import { crumbTexture, droppingTexture, flyTexture, pubeTexture, rng, toenailTexture } from "./ink.js";
@@ -135,7 +135,7 @@ export function createScraps({ world, player, hud, progress, upgrades }) {
       return pockets.splice(0, pockets.length);
     },
 
-    // A scrap Toad was too full to eat comes back to your pockets (if it fits).
+    // A scrap Gub was too full to eat comes back to your pockets (if it fits).
     putBack(kind) {
       const max = upgrades().pockets;
       if (used() + (SLOTS[kind] || 1) > max) return;
@@ -162,8 +162,8 @@ export function createScraps({ world, player, hud, progress, upgrades }) {
           const max = upgrades().pockets, size = SLOTS[s.kind] || 1;
           if (used() + size > max) {
             if (!s.warned) {
-              hud.toast(used() >= max ? "Your pockets are full. Go feed Toad."
-                : `No room: that takes ${size} pocket slots. Go feed Toad.`);
+              hud.toast(used() >= max ? "Your pockets are full. Go feed Gub."
+                : `No room: that takes ${size} pocket slots. Go feed Gub.`);
               s.warned = true;
             }
             continue;

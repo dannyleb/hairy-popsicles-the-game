@@ -12,7 +12,7 @@ export const INK = "#2e1616";
 export const VIEW = { height: 15, minWidth: 11, portraitWidth: 8.5 };
 
 // The hub is open from the start; hair hedges at x = ±gateX wall off the
-// west and east zones until Toad has eaten enough. back/front: how far you
+// west and east zones until Gub has eaten enough. back/front: how far you
 // can walk into and out of the page.
 export const AREA = { minX: -47, maxX: 47, back: 0.4, front: 8, gateX: 16 };
 
@@ -27,7 +27,7 @@ export const PLAYER = { speed: 7, runSpeed: 12, depthSpeed: 0.5, radius: 0.6, sp
 export const CAN_SIZE = 5;
 export const REACH = 2.6;
 
-// Toad's appetite. Fill his belly to `goal` and the hedge to `opens`
+// Gub's appetite. Fill his belly to `goal` and the hedge to `opens`
 // withers; after a nap he's hungry again for the next stage. The world has
 // two gated zones, west and east (gates.js, scraps.js ZONES, the zone check
 // in main.js); a third would need each of those extended too.
@@ -37,7 +37,7 @@ export const STAGES = [
   { goal: 30, opens: null },
 ];
 
-// What things are worth to Toad.
+// What things are worth to Gub.
 export const FOOD = { crumb: 1, pube: 1, fly: 3, toenail: 4, dropping: 8, blob: 5, roast: 8, eyeball: 10 };
 
 // Pocket slots each scrap takes. Rarer finds are bigger but worth more.

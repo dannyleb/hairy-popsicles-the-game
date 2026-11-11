@@ -371,7 +371,7 @@ export function hedgeTexture() {
   return c;
 }
 
-// ---------- scraps (Toad food) ----------
+// ---------- scraps (Gub food) ----------
 
 // A crumb: a lumpy, toasted chunk with a few darker flecks.
 export function crumbTexture(seed) {
@@ -788,7 +788,7 @@ export function curioTexture(id) {
   return c;
 }
 
-// Things the player can wear, drawn over the Antenna sprite. Coordinates
+// Things the player can wear, drawn over the Zib sprite. Coordinates
 // are shares of the sprite's box (0..1 across and down).
 export function drawCosmetic(ctx, id, x, y, w, h) {
   const P = (fx, fy) => [x + fx * w, y + fy * h];

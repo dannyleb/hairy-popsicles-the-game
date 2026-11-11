@@ -1,21 +1,21 @@
 // Idle life for everyone on the page, so nobody is a static cut-out:
-//   - everyone breathes; Toad heaves
+//   - everyone breathes; Gub heaves
 //   - heads on sticks bob, tilt toward you when you're near, and shudder
 //   - walkers wander around their spot, waddling and facing where they go
-//   - Toad lumbers around the middle of the page, and shuffles toward you
+//   - Gub lumbers around the middle of the page, and shuffles toward you
 //     when you're carrying food; when he's full he waddles home and sleeps
 //   - hoppers hop, floaters hover
 //   - criers, sweaters and droolers shed drops that land as teardrops you
 //     can collect for your watering can
 //   - people mutter to themselves as you walk past
-//   - Toad gets excited when you're carrying food
+//   - Gub gets excited when you're carrying food
 // The player gets breathing, a lean into movement and a squash on each step.
 import { AREA, DEPTH, MAX_STAINS } from "./config.js";
 import { floorDist, makeEntity, squash } from "./world.js";
 import { puddleTexture } from "./ink.js";
 
 const WALK = { speed: 1.3, range: 3.5, gRange: 1.5, gMin: 0.6, gMax: AREA.front - 0.4, steps: 8, sway: 0.09, lift: 0.12, squash: 0.18, wait: [2, 6] };
-// Toad is heavy: slow, short heaving steps, long rests, and he keeps to the
+// Gub is heavy: slow, short heaving steps, long rests, and he keeps to the
 // back half of the hub so the floor in front stays open.
 const TOAD_WALK = { speed: 0.55, range: 4, gRange: 1.2, gMin: 1.1, gMax: 3.4, steps: 3.2, sway: 0.05, lift: 0.04, squash: 0.35, wait: [3, 8] };
 const SHED = [9, 18];           // seconds between drops (only near you)
@@ -27,7 +27,7 @@ const rand = (a, b) => a + Math.random() * (b - a);
 const pick = (a) => a[Math.floor(Math.random() * a.length)];
 
 export function createLife({ world, player, hud, story, scraps, isNight = () => false }) {
-  // Red Eye only comes out at night, somewhere near you.
+  // Nerm only comes out at night, somewhere near you.
   const redeye = world.byId.redeye;
   function nightOwl() {
     if (!redeye) return;
@@ -199,7 +199,7 @@ export function createLife({ world, player, hud, story, scraps, isNight = () => 
         }
 
         if (p.move === "walk") wander(p, dt);
-        // Hungry Toad lumbers about; full Toad waddles home and sleeps.
+        // Hungry Gub lumbers about; full Gub waddles home and sleeps.
         else if (p === toad && (story.hungry || toad.goal)) wander(p, dt, TOAD_WALK);
         else if (p.move === "float") {
           p.lift = 0.25 + Math.sin(t * 1.4 + p.phase) * 0.2;
@@ -220,7 +220,7 @@ export function createLife({ world, player, hud, story, scraps, isNight = () => 
         }
       }
 
-      // Toad perks up when you've got food for him.
+      // Gub perks up when you've got food for him.
       const hasFood = scraps.pockets.length > 0;
       if (hasFood && floorDist(player, toad) < 10 && story.hungry) {
         // Shuffle over to whoever has the food.

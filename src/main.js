@@ -279,7 +279,7 @@ async function boot() {
     story.start();
     running = true;
     hud.setPus(progress.pus, false);
-    if (gift) setTimeout(() => hud.banner("WELCOME BACK", `Toad left you ${gift} pus`, `day ${progress.stat("days")} on the skin`), 900);
+    if (gift) setTimeout(() => hud.banner("WELCOME BACK", `Gub left you ${gift} pus`, `day ${progress.stat("days")} on the skin`), 900);
     for (const a of waiting.splice(0)) setTimeout(() => announce(a), 1200);
   }, { once: true });
 

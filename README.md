@@ -22,15 +22,15 @@ framework, no server code, deployed to GitHub Pages like
   foreground hair along the bottom edge (1.35x).
 - **Day and night** (`src/daynight.js`): a 4-minute cycle that runs while
   you play. Dawn is peachy, dusk orange-red, night deep purple-blue with
-  stars and glowing pus-flies. The sun is a giant pimple; Snoot's crescent
+  stars and glowing pus-flies. The sun is a giant pimple; Hork's crescent
   is the moon. The ground layer is tinted separately from the sky so the
   moon and stars stay bright.
-- **Nobody is a static cut-out** (`src/life.js`): everyone breathes (Toad
+- **Nobody is a static cut-out** (`src/life.js`): everyone breathes (Gub
   heaves), heads bob and tilt on their sticks toward you and shudder now
-  and then, Shiv and Balloon Man wander, Little Guy hops, Fairy hovers,
+  and then, Shiv and Balloon Man wander, Little Guy hops, Mabel hovers,
   criers/sweaters/droolers shed drops that land as collectible teardrops,
   and people mutter about themselves as you pass (`mutter` in roster.js).
-  Toad lumbers slowly around the back of the hub and shuffles toward you
+  Gub lumbers slowly around the back of the hub and shuffles toward you
   when you're carrying food (`TOAD_WALK` in `src/life.js`).
 - **Hair sways, faces drip** (`tools/animate.mjs`; one character: `node tools/cutout.mjs weeper && node tools/animate.mjs weeper`): every sprite with
   stray hair or blue liquid gets a 6-frame idle strip (`<name>-anim.webp`).
@@ -99,12 +99,12 @@ the build to itch with butler (the `itch` job in
 
 ## How it plays
 
-Toad sits in his corner of the page, starving. Three verbs:
+Gub sits in his corner of the page, starving. Three verbs:
 
 | Verb | Keyboard | Touch | Does |
 |---|---|---|---|
 | Slap | Space | SLAP | Whack whoever is nearest, swat a fly, or pop a pimple |
-| Grab | E | GRAB | Feed Toad / pick up / drop / talk |
+| Grab | E | GRAB | Feed Gub / pick up / drop / talk |
 | Water | Q | WATER | Splash from your can; walk into blue teardrops to refill it |
 
 Walk with WASD / arrows (Shift to run), or click where to go. Esc / P or
@@ -119,16 +119,16 @@ top HUD.
 **On phones** (detected automatically, `html.touch`) the UI switches to
 touch steering: press and hold anywhere and the character walks toward
 your thumb (running if it's far), following it as you drag; let go and
-they stop. A quick tap acts on what you tapped: tap Toad to feed him, a fly to swat it, a pimple to pop it, anyone to
-talk. There's no D-pad; the context prompt ("FEED TOAD (6)", "TALK", ...)
+they stop. A quick tap acts on what you tapped: tap Gub to feed him, a fly to swat it, a pimple to pop it, anyone to
+talk. There's no D-pad; the context prompt ("FEED GUB (6)", "TALK", ...)
 is itself the action button, next to round SLAP and WATER buttons, and the
 top HUD is compacted. The title screen shows touch instructions.
 
-**Feeding Toad.** Walk over crumbs and curly pubic hairs to pocket them;
+**Feeding Gub.** Walk over crumbs and curly pubic hairs to pocket them;
 swat house flies out of the air (Space) and pick them up. Rarer finds take
-more pocket room but are worth more to Toad:
+more pocket room but are worth more to Gub:
 
-| Scrap | How common (per zone) | Pocket slots | Worth to Toad |
+| Scrap | How common (per zone) | Pocket slots | Worth to Gub |
 |---|---|---|---|
 | Crumb | 6 | 1 | 1 |
 | Pubic hair | 4 | 1 | 1 |
@@ -139,19 +139,19 @@ more pocket room but are worth more to Toad:
 Eaten scraps come back in 14-28 s (toenails 1.5x, droppings 2.5x longer),
 so there's less on the floor at once but about as much food over time.
 
-Pockets hold 12 slots (more with upgrades); the POCKETS bar under Toad's
+Pockets hold 12 slots (more with upgrades); the POCKETS bar under Gub's
 belly fills up and turns red and pulses when you're full. `PER_ZONE` in
 `src/scraps.js`, `SLOTS` and `FOOD` in `src/config.js`.
-Press E next to Toad to feed him everything you're carrying (if a pimple is
-closer to you than Toad, E pops it instead). Values are in
+Press E next to Gub to feed him everything you're carrying (if a pimple is
+closer to you than Gub, E pops it instead). Values are in
 `FOOD` in `src/config.js`. Scraps respawn in their
 zone after a while. Big meals, carried over by hand:
 
-- Slap Pimples until what's growing in him pops out (5).
-- Roast is too dry; water him until he's juicy (8).
-- Slap Big Eye's loose eye out (10).
+- Slap Brayden until what's growing in him pops out (5).
+- Glorp is too dry; water him until he's juicy (8).
+- Slap Greg's loose eye out (10).
 
-**Opening the page.** Fill Toad's belly (meter in the objective card) and
+**Opening the page.** Fill Gub's belly (meter in the objective card) and
 he's full: he burps, the next hair wall evaporates, the camera shows you
 the opening, and he waddles home to sleep it off (25 s, the belly bar reads
 "zzz"). While he digests he won't eat and your pockets stay full; then his
@@ -164,7 +164,7 @@ stage entry plus a gate in `src/gates.js`.
 or by walking up to it and pressing E or Space (bubble-pop sound). Pus
 globs spray out; walk over them to slurp them up. Each glob is one pus
 point, shown top-left and saved in the browser (`localStorage`), spent in
-Mirror's shop. Popped pimples swell back up after 40-75 s.
+Pim's shop. Popped pimples swell back up after 40-75 s.
 Walking on the skin squelches.
 
 **Combos.** Pop pimples within 1.8 s of each other: x2 at 3, x3 at 5,
@@ -172,7 +172,7 @@ x5 at 8, with rising pitch and screen shake.
 
 **Surprises.** 1 in 40 pimples is golden (a jackpot of pus); 1 in 22 pops
 leaves a mystery glob holding a curio (kidney stone, tooth, ...) for your
-collection. Red Eye only comes out at night.
+collection. Nerm only comes out at night.
 
 **Giant warts** (`src/warts.js`): extremely rare, one at a time. The first
 grows a couple of minutes in, the next 4-7 minutes after you burst one,
@@ -183,9 +183,9 @@ unlocks "Warts and All".
 
 **Tips** (`src/tips.js`): a gentle tutorial. One short tip at a time,
 shown the first time it's useful and never again (saved): pocket things,
-feed Toad, pop pimples, pockets full, first card, first achievement, enough
+feed Gub, pop pimples, pockets full, first card, first achievement, enough
 pus to buy something, "everyone wants something" (after your first talk),
-Toad asleep, nightfall, and "it's all in this menu" if you haven't opened
+Gub asleep, nightfall, and "it's all in this menu" if you haven't opened
 it after a couple of minutes. Tips about the menu make the
 menu button pulse and highlight the row they mean inside it (Shop, Album,
 Achievements). Talking to
@@ -204,9 +204,9 @@ starts as a silhouette. Do the small, gross thing they want (`PAGES` in
 `src/album.js`: talk, slap, water, bring scraps, pay pus, after dark, ...)
 and it fills in with the original pencil scan plus the artist's note
 (`src/album-notes.js`, one line per character, empty until written). Each
-card pays 15 pus. Antenna (you) fills in last.
+card pays 15 pus. Zib (you) fills in last.
 
-**Mirror's shop** lives in the menu only (Mirror himself, in the starting area, just talks and drops
+**Pim's shop** lives in the menu only (Pim himself, in the starting area, just talks and drops
 hints). A tip points players there once they can afford something, and the Shop row pulses inside
 the menu. Spend pus on: bigger pockets, bigger
 can, glob magnet, fly bait, faster feet, and cosmetics drawn on you
@@ -214,7 +214,7 @@ can, glob magnet, fly bait, faster feet, and cosmetics drawn on you
 
 **Achievements** (19, gross names) in `ACHIEVEMENTS` in `src/progress.js`.
 
-**Daily.** Toad craves one food each day (counts double). Coming back
+**Daily.** Gub craves one food each day (counts double). Coming back
 gives a gift of pus: 12 on your second day, 2 more each day after, up to
 30 from day 11 on. Missing days never loses anything.
 
@@ -223,7 +223,7 @@ cosmetics), your stats and your latest card, shared with the phone's
 share sheet or downloaded.
 
 **What's saved.** Pus, cards, curios, purchases, stats and achievements
-persist per browser (`localStorage`, `src/progress.js`). Toad's belly and
+persist per browser (`localStorage`, `src/progress.js`). Gub's belly and
 opened zones reset each session.
 
 All names and dialogue are placeholders. `?debug` in the URL exposes
@@ -235,7 +235,7 @@ All names and dialogue are placeholders. `?debug` in the URL exposes
 src/main.js          image loading, game loop, start screen, pointer (hold/tap) wiring
 src/config.js        stage size, walkable area, player, colors
 src/roster.js        every character: sprite, size, stick, position, lines; drip spots
-src/story.js         Toad's belly, appetite stages, digesting, seconds, big meals, who says what
+src/story.js         Gub's belly, appetite stages, digesting, seconds, big meals, who says what
 src/interact.js      the verbs: slap, grab/give/talk, water; carrying; spray and feeding arcs
 src/daynight.js      day/night cycle: sky and world tints, stars, sun/moon timing
 src/life.js          idle life: breathing, head bob/tilt, wandering, hops, shed drops, mutters
@@ -249,10 +249,10 @@ src/pus.js           pus globs, golden pimples, mystery curios, stains, pimple r
 src/progress.js      everything saved: pus, stats, cards, curios, shop, achievements, daily gift
 src/album.js         Self-Portrait Album cards and what each character wants
 src/album-notes.js   the artist's note for each card
-src/shop.js          Mirror's shop items, prices and their effects
+src/shop.js          Pim's shop items, prices and their effects
 src/splash.js        stepping in puddles: splash sound, ring, droplets
 src/tips.js          one-time tutorial tips and what-they-want hints
-src/scraps.js        Toad food: crumbs, hairs, flies, toenails, droppings; pocket slots, respawn
+src/scraps.js        Gub food: crumbs, hairs, flies, toenails, droppings; pocket slots, respawn
 src/music.js         background music: alternates two tracks with fades, "tap to enter" if autoplay is blocked, mute
 src/sfx.js           procedural sound: slap, splash, gulp, burp, bubble pop, squish, bloop
 src/ui/hud.js        objective, can meter, verb prompt, speech bubbles, bursts, banners, floating numbers, end card

@@ -1,5 +1,5 @@
 // Hedges of hair. Permanent ones fence the edges of the page; the gate
-// hedges evaporate when Toad is full (see STAGES in config.js).
+// hedges evaporate when Gub is full (see STAGES in config.js).
 import { AREA, DEPTH } from "./config.js";
 import { hedgeTexture } from "./ink.js";
 

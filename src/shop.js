@@ -1,4 +1,4 @@
-// Mirror's shop (in the menu): spend pus points on upgrades and on things to
+// Pim's shop (in the menu): spend pus points on upgrades and on things to
 // wear. Upgrades stack up to `max`; cosmetics can be toggled on and off once
 // owned.
 import { CAN_SIZE, POCKETS } from "./config.js";
